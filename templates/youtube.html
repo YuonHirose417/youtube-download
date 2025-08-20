@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube ダウンロード</title>
+  <style>
+    body {
+      margin: 0;
+      background: url('https://static.vecteezy.com/system/resources/previews/035/823/701/non_2x/ai-generated-abstract-glowing-particles-wave-technology-background-3d-render-and-illustration-ai-generated-free-photo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .wavy-bg {
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      filter: url(#wavy);
+      z-index: 0;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+    }
+
+    .circle {
+      width: 98%;
+      height: 95%;
+      border-radius: 50%;
+      border: 4px solid white;
+      background: transparent;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+    
+
+    .form-container {
+      position: relative;
+      z-index: 1;
+      color: white;
+      text-align: center;
+    }
+
+    .form-container h2 {
+      margin-bottom: 20px;
+      font-size: 47px;
+      font-family: 'Teko', sans-serif;
+    }
+
+    .form-container input {
+      display: block;
+      width: 270px;
+      margin: 10px auto;
+      padding: 12px;
+      border: none;
+      border-radius: 20px;
+      background: #333;
+      color: white;
+      
+    }
+
+    .form-container button {
+      margin-top: 7px;
+      padding: 6px 20px;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(to right, #ff0057, #ffcc00);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .form-container .links {
+      margin-top: 10px;
+      font-size: 0.9em;
+      
+    }
+
+    svg {
+      position: absolute;
+      width: 0;
+      height: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- ぐにゃぐにゃ白線 -->
+  <div class="wavy-bg">
+    <div class="circle"></div>
+  </div>
+
+  <!-- フォーム部分 -->
+  <div class="form-container">
+    <h2>YouTube Download</h2>
+    <form method="POST">
+        <input type="text" id="url" name="url" placeholder="URL">
+        <button type="submit">download</button>
+    </form>
+  </div>
+
+  <!-- SVGフィルター -->
+  <svg>
+    <filter id="wavy">
+      <feTurbulence type="turbulence" baseFrequency="0.01" numOctaves="2" result="turbulence">
+        <animate attributeName="baseFrequency" dur="8s" values="0.01;0.02;0.01" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="25" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+</body>
+</html>
